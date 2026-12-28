@@ -1,0 +1,6 @@
+
+dependencies {
+    implementation project(':sns')
+    implementation 'software.amazon.awssdk:sts'
+}
+

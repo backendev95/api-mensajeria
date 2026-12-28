@@ -1,0 +1,32 @@
+server:
+  port: "${PORT}"
+spring:
+  application:
+    name: "api-mensajeria"
+  devtools:
+    add-properties: false
+  profiles:
+    include: null
+cors:
+  allowed-origins: "http://localhost:4200,http://localhost:8080"
+jwt:
+  secret: "${JWT_KEY}"
+  issuer: "${JWT_ISSUER:api-usuarios}"
+aws:
+  region: "${AWS_REGION}"
+  sns:
+    endpoint: "${AWS_ENDPOINT}"
+    topic-arn: "${AWS_TOPIC_ARN}"
+    sms-enabled: "${AWS_SMS_ENABLE}"
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,prometheus"
+  endpoint:
+    health:
+      probes:
+        enabled: true
+  health:
+    circuitbreakers:
+      enabled: true

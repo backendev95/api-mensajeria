@@ -1,0 +1,6 @@
+dependencies {
+    implementation project(':model')
+    implementation platform('software.amazon.awssdk:bom:2.31.0')
+    implementation 'software.amazon.awssdk:sns'
+    implementation 'org.springframework:spring-context'
+}
